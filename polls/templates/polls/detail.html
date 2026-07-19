@@ -5,7 +5,7 @@
 <form action="{% url 'polls:vote' question.id %}" method="post">
   {% csrf_token %} {% for choice in question.choice_set.all %}
 
-  <div class="choice">
+  <label class="choice">
     <input
       type="radio"
       name="choice"
@@ -13,8 +13,8 @@
       value="{{ choice.id }}"
     />
 
-    <label for="choice{{ forloop.counter }}"> {{ choice.choice_text }} </label>
-  </div>
+    <span> {{ choice.choice_text }} </span>
+  </label>
 
   {% endfor %}
 

@@ -1,21 +1,45 @@
 {% load static %}
 
 <!doctype html>
-<html>
+<html lang="ru">
   <head>
+    <meta charset="UTF-8" />
     <title>Polls</title>
+
     <link rel="stylesheet" href="{% static 'polls/style.css' %}" />
   </head>
 
   <body>
     <div class="container">
+      <!-- 🔝 HEADER -->
       <header class="header">
         <a href="{% url 'polls:index' %}" class="logo"> ☕ Polls </a>
 
-        <a href="{% url 'polls:index' %}" class="home"> Home </a>
+        <nav class="nav">
+          <a href="{% url 'polls:index' %}" class="nav-link"> Главная </a>
+
+          <a href="{% url 'polls:statistics' %}" class="nav-link">
+            📊 Статистика
+          </a>
+
+          {% if user.is_authenticated %}
+
+          <span class="user"> 👤 {{ user.username }} </span>
+
+          <a href="{% url 'logout' %}" class="btn"> Выйти </a>
+
+          {% else %}
+
+          <a href="{% url 'login' %}" class="btn"> Войти </a>
+
+          <a href="{% url 'polls:register' %}" class="btn"> Регистрация </a>
+
+          {% endif %}
+        </nav>
       </header>
 
-      {% block content %} {% endblock %}
+      <!-- 📦 CONTENT -->
+      <main class="content">{% block content %} {% endblock %}</main>
     </div>
   </body>
 </html>

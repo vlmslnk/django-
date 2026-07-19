@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Statistics</title>
+  </head>
+
+  <body>
+    <h1>📊 Statistics</h1>
+
+    <table border="1">
+      <tr>
+        <th>User</th>
+        <th>Question</th>
+        <th>Answer</th>
+        <th>Date</th>
+      </tr>
+
+      {% for vote in votes %}
+
+      <tr>
+        <td>{{ vote.user.username }}</td>
+        <td>{{ vote.question.question_text }}</td>
+        <td>{{ vote.choice.choice_text }}</td>
+        <td>{{ vote.created_at }}</td>
+      </tr>
+
+      {% empty %}
+
+      <tr>
+        <td colspan="4">No votes yet</td>
+      </tr>
+
+      {% endfor %}
+    </table>
+  </body>
+</html>
