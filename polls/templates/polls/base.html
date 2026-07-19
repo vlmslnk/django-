@@ -1,0 +1,21 @@
+{% load static %}
+
+<!doctype html>
+<html>
+  <head>
+    <title>Polls</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <a href="{% url 'polls:index' %}" class="logo"> ☕ Polls </a>
+
+        <a href="{% url 'polls:index' %}" class="home"> Home </a>
+      </header>
+
+      {% block content %} {% endblock %}
+    </div>
+  </body>
+</html>

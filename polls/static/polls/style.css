@@ -1,0 +1,334 @@
+:root {
+    --dark-brown: rgba(53, 28, 16, 0.95);
+    --brown: #643b23;
+    --accent-brown: #8b5a36;
+    --cream: #f3d5b5;
+    --white: #ffffff;
+}
+
+
+/* Общий фон страницы */
+
+body {
+    background-image: url("images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    font-family: Arial, sans-serif;
+
+    margin: 0;
+}
+
+
+/* Главный блок всех страниц */
+
+.container {
+
+    width: 600px;
+
+    margin: 80px auto;
+
+    background: var(--dark-brown);
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+}
+
+
+/* Заголовки */
+
+h1 {
+
+    text-align: center;
+
+    color: var(--cream);
+
+}
+
+
+
+/* Список вопросов */
+
+.questions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+/* Карточка вопроса */
+
+.question-card {
+
+    display: block;
+
+    padding: 15px;
+
+    background: var(--brown);
+
+    color: var(--cream);
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+
+.question-card:hover {
+
+    background: var(--accent-brown);
+
+    color: var(--white);
+
+}
+
+
+
+/* Варианты ответа */
+
+.choice {
+
+    background: var(--brown);
+
+    color: var(--cream);
+
+    padding: 15px;
+
+    margin-bottom: 12px;
+
+    border-radius: 10px;
+
+}
+
+
+.choice input {
+
+    margin-right: 10px;
+
+}
+
+
+.choice label {
+
+    cursor: pointer;
+
+}
+
+
+
+/* Кнопка */
+
+button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 20px;
+
+    background: var(--accent-brown);
+
+    color: var(--white);
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+}
+
+
+button:hover {
+
+    background: #a87545;
+
+}
+
+
+
+/* Результаты */
+
+.results {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.result-card {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: var(--brown);
+
+    color: var(--cream);
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+}
+
+
+.result-card strong {
+
+    background: var(--accent-brown);
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+}
+
+
+
+/* Кнопка назад к голосованию */
+
+.vote-again {
+
+    display: block;
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    background: var(--accent-brown);
+
+    color: var(--white);
+
+    padding: 15px;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+}
+
+
+.vote-again:hover {
+
+    background: #a87545;
+
+}
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+.logo {
+
+    color: var(--cream);
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+
+.home {
+
+    background: var(--accent-brown);
+
+    color: white;
+
+    padding: 10px 20px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+}
+
+
+.home:hover {
+
+    background: #a87545;
+
+}
+
+/* Плавное появление контейнера */
+
+.container {
+
+    animation: fadeIn 0.6s ease;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* Небольшое поднятие карточки */
+
+.question-card,
+.choice,
+.result-card {
+
+    transition: transform 0.3s, background 0.3s;
+
+}
+
+
+.question-card:hover,
+.choice:hover,
+.result-card:hover {
+
+    transform: translateY(-3px);
+
+}

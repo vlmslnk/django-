@@ -1,0 +1,33 @@
+{% load static %}
+
+<!doctype html>
+<html>
+  <head>
+    <title>Polls</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Latest Questions</h1>
+
+      {% if latest_question_list %}
+
+      <div class="questions">
+        {% for question in latest_question_list %}
+
+        <a class="question-card" href="{% url 'polls:detail' question.id %}">
+          {{ question.question_text }}
+        </a>
+
+        {% endfor %}
+      </div>
+
+      {% else %}
+
+      <p>No polls are available.</p>
+
+      {% endif %}
+    </div>
+  </body>
+</html>
