@@ -1,7 +1,37 @@
-<h1>Login</h1>
+{% extends "polls/base.html" %} {% block content %}
 
-<form method="post">
-  {% csrf_token %} {{ form.as_p }}
+<div class="auth-card">
+  <h1>Login</h1>
 
-  <button type="submit">Login</button>
-</form>
+  {% if form.errors %}
+
+  <div class="errors">Invalid username or password.</div>
+
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label> Username </label>
+
+      {{ form.username }}
+    </div>
+
+    <div class="form-group">
+      <label> Password </label>
+
+      {{ form.password }}
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <div class="auth-link">
+    Don't have an account?
+
+    <a href="{% url 'polls:register' %}"> Create account </a>
+  </div>
+</div>
+
+{% endblock %}

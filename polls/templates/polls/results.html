@@ -1,21 +1,29 @@
 {% extends "polls/base.html" %} {% block content %}
 
-<h1>{{ question.question_text }}</h1>
+<div class="results-card">
+  <h1>{{ question.question_text }}</h1>
 
-<div class="results">
-  {% for choice in question.choice_set.all %}
+  <h2 class="results-title">Results</h2>
 
-  <div class="result-card">
-    <span> {{ choice.choice_text }} </span>
+  <div class="results">
+    {% for choice in question.choice_set.all %}
 
-    <strong> {{ choice.votes }} vote{{ choice.votes|pluralize }} </strong>
+    <div class="result-card">
+      <span> {{ choice.choice_text }} </span>
+
+      <strong> {{ choice.votes }} vote{{ choice.votes|pluralize }} </strong>
+    </div>
+
+    {% empty %}
+
+    <p class="empty-message">No results yet.</p>
+
+    {% endfor %}
   </div>
 
-  {% endfor %}
+  <a class="vote-again" href="{% url 'polls:detail' question.id %}">
+    Vote again
+  </a>
 </div>
-
-<a class="vote-again" href="{% url 'polls:detail' question.id %}">
-  🔄 Vote again?
-</a>
 
 {% endblock %}

@@ -1,45 +1,50 @@
 {% load static %}
 
 <!doctype html>
-<html lang="ru">
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <title>Polls</title>
+    <title>Opinion</title>
 
     <link rel="stylesheet" href="{% static 'polls/style.css' %}" />
   </head>
 
   <body>
     <div class="container">
-      <!-- 🔝 HEADER -->
       <header class="header">
-        <a href="{% url 'polls:index' %}" class="logo"> ☕ Polls </a>
+        <a href="{% url 'polls:index' %}" class="logo"> Opinion </a>
 
         <nav class="nav">
-          <a href="{% url 'polls:index' %}" class="nav-link"> Главная </a>
-
-          <a href="{% url 'polls:statistics' %}" class="nav-link">
-            📊 Статистика
-          </a>
+          <a href="{% url 'polls:home' %}"> Home </a>
 
           {% if user.is_authenticated %}
 
-          <span class="user"> 👤 {{ user.username }} </span>
+          <a href="{% url 'polls:profile' %}" class="user">
+            {{ user.username }}
+          </a>
 
-          <a href="{% url 'logout' %}" class="btn"> Выйти </a>
+          {% if user.is_staff %}
+
+          <a href="{% url 'polls:statistics' %}"> Statistics </a>
+
+          {% endif %}
+
+          <form action="{% url 'logout' %}" method="post" class="logout-form">
+            {% csrf_token %}
+
+            <button type="submit" class="logout-btn">Logout</button>
+          </form>
 
           {% else %}
 
-          <a href="{% url 'login' %}" class="btn"> Войти </a>
+          <a href="{% url 'login' %}"> Login </a>
 
-          <a href="{% url 'polls:register' %}" class="btn"> Регистрация </a>
+          <a href="{% url 'polls:register' %}"> Register </a>
 
           {% endif %}
         </nav>
       </header>
 
-      <!-- 📦 CONTENT -->
-      <main class="content">{% block content %} {% endblock %}</main>
+      {% block content %} {% endblock %}
     </div>
   </body>
 </html>

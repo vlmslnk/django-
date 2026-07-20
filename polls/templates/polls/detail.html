@@ -1,24 +1,50 @@
 {% extends "polls/base.html" %} {% block content %}
 
-<h1>{{ question.question_text }}</h1>
+<div class="poll-card">
+  <h1>{{ question.question_text }}</h1>
 
-<form action="{% url 'polls:vote' question.id %}" method="post">
-  {% csrf_token %} {% for choice in question.choice_set.all %}
+  {% if user.is_authenticated %}
 
-  <label class="choice">
-    <input
-      type="radio"
-      name="choice"
-      id="choice{{ forloop.counter }}"
-      value="{{ choice.id }}"
-    />
+  <form action="{% url 'polls:vote' question.id %}" method="post">
+    {% csrf_token %}
 
-    <span> {{ choice.choice_text }} </span>
-  </label>
+    <div class="choices">
+      {% for choice in question.choice_set.all %}
 
-  {% endfor %}
+      <label class="choice">
+        <input
+          type="radio"
+          name="choice"
+          value="{{ choice.id }}"
+          id="choice{{ forloop.counter }}"
+        />
 
-  <button type="submit">Vote</button>
-</form>
+        <span> {{ choice.choice_text }} </span>
+      </label>
+
+      {% empty %}
+
+      <p class="empty-message">No choices available.</p>
+
+      {% endfor %}
+    </div>
+
+    {% if question.choice_set.all %}
+
+    <button type="submit">Vote</button>
+
+    {% endif %}
+  </form>
+
+  {% else %}
+
+  <div class="auth-card">
+    <p>You need an account to vote.</p>
+
+    <a href="{% url 'login' %}" class="btn"> Login </a>
+  </div>
+
+  {% endif %}
+</div>
 
 {% endblock %}

@@ -24,3 +24,7 @@ urlpatterns = [
 
     path("accounts/", include("django.contrib.auth.urls")),
 ]
+
+LOGIN_REDIRECT_URL = "/polls/"
+
+LOGOUT_REDIRECT_URL = "/polls/"

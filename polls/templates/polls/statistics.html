@@ -1,36 +1,43 @@
-<!doctype html>
-<html>
-  <head>
-    <title>Statistics</title>
-  </head>
+{% extends "polls/base.html" %} {% block content %}
 
-  <body>
-    <h1>📊 Statistics</h1>
+<div class="statistics-container">
+  <h1>Statistics</h1>
 
-    <table border="1">
-      <tr>
-        <th>User</th>
-        <th>Question</th>
-        <th>Answer</th>
-        <th>Date</th>
-      </tr>
+  {% if votes %}
 
-      {% for vote in votes %}
+  <div class="statistics-list">
+    {% for vote in votes %}
 
-      <tr>
-        <td>{{ vote.user.username }}</td>
-        <td>{{ vote.question.question_text }}</td>
-        <td>{{ vote.choice.choice_text }}</td>
-        <td>{{ vote.created_at }}</td>
-      </tr>
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-user"> {{ vote.user.username }} </span>
 
-      {% empty %}
+        <span class="stat-date"> {{ vote.created_at|date:"d.m.Y H:i" }} </span>
+      </div>
 
-      <tr>
-        <td colspan="4">No votes yet</td>
-      </tr>
+      <div class="stat-block">
+        <h3>Question</h3>
 
-      {% endfor %}
-    </table>
-  </body>
-</html>
+        <p>{{ vote.question.question_text }}</p>
+      </div>
+
+      <div class="stat-answer">
+        <h3>Answer</h3>
+
+        <p>{{ vote.choice.choice_text }}</p>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+
+  {% else %}
+
+  <div class="card">
+    <p>No votes yet</p>
+  </div>
+
+  {% endif %}
+</div>
+
+{% endblock %}

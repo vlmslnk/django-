@@ -1,0 +1,35 @@
+{% extends "polls/base.html" %} {% block content %}
+
+<div class="welcome">
+  <h1>Welcome to Opinion</h1>
+
+  {% if user.is_authenticated %}
+
+  <h2>Hello, {{ user.username }} 👋</h2>
+
+  {% else %}
+
+  <h2>Hello, guest 👋</h2>
+
+  {% endif %}
+
+  <p>Share your thoughts. Vote and see what others think.</p>
+
+  <div class="dashboard">
+    <div class="dashboard-card">
+      <h3>Polls</h3>
+
+      <span> {{ polls_count }} </span>
+    </div>
+
+    <div class="dashboard-card">
+      <h3>Your votes</h3>
+
+      <span> {{ user_votes }} </span>
+    </div>
+  </div>
+
+  <a href="{% url 'polls:index' %}" class="btn"> View polls </a>
+</div>
+
+{% endblock %}

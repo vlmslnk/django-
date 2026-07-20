@@ -6,16 +6,30 @@ from django.contrib.auth.models import User
 
 
 class Question(models.Model):
+
     question_text = models.CharField(max_length=200)
     pub_date = models.DateTimeField("date published")
+
+
+    class Meta:
+        ordering = [
+            "-pub_date"
+        ]
+
 
     def __str__(self):
         return self.question_text
 
-    def was_published_recently(self):
-        now = timezone.now()
-        return now - datetime.timedelta(days=1) <= self.pub_date <= now
 
+    def was_published_recently(self):
+
+        now = timezone.now()
+
+        return (
+            now - datetime.timedelta(days=1)
+            <= self.pub_date
+            <= now
+        )
 
 class Choice(models.Model):
     question = models.ForeignKey(
@@ -30,6 +44,7 @@ class Choice(models.Model):
 
 
 class Vote(models.Model):
+
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE
@@ -49,5 +64,19 @@ class Vote(models.Model):
         auto_now_add=True
     )
 
+
+    class Meta:
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "user",
+                    "question"
+                ],
+                name="unique_user_vote"
+            )
+        ]
+
+
     def __str__(self):
-        return f"{self.user} - {self.choice}"
+        return f"{self.user.username} - {self.choice.choice_text}"

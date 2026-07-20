@@ -1,0 +1,11 @@
+{% extends "polls/base.html" %} {% block content %}
+
+<div class="auth-card welcome">
+  <h1>⚠️ Already voted</h1>
+
+  <p>You have already voted in this poll.</p>
+
+  <a href="{% url 'polls:results' question.id %}" class="btn"> View results </a>
+</div>
+
+{% endblock %}
